@@ -1,6 +1,7 @@
 """Small, deterministic hints for arithmetic and ambiguous references."""
 
 import ast
+from decimal import Decimal, Inexact, localcontext
 from fractions import Fraction
 import operator
 import re
@@ -31,7 +32,16 @@ def arithmetic_check(text):
     try:
         root = ast.parse(expression, mode="eval").body
         if isinstance(root, ast.BinOp) and len(list(ast.walk(root))) <= 48:
-            return f"Exact arithmetic check: {expression} = {value(root)}. Give the result directly."
+            result = value(root)
+            hint = f"Exact arithmetic check: {expression} = {result}."
+            if result.denominator != 1:
+                # Only offer a decimal if it is exact within the display budget.
+                with localcontext() as ctx:
+                    ctx.prec = 24
+                    decimal = Decimal(result.numerator) / result.denominator
+                    if not ctx.flags[Inexact]:
+                        hint += f" Give the exact decimal result {decimal:f}."
+            return hint
     except (SyntaxError, ValueError, ZeroDivisionError):
         return ""
     return ""

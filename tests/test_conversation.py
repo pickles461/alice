@@ -33,6 +33,10 @@ class ConversationTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(arithmetic_check(text), "")
 
+    def test_terminating_decimal_hint(self):
+        self.assertIn("6.75", arithmetic_check("What is 27 / 4?"))
+        self.assertNotIn("decimal", arithmetic_check("1/3"))
+
     def test_ambiguous_pronoun(self):
         pair = ambiguous_pair([], "Aster told Birch that they won. Who won?")
         self.assertEqual(pair, ("Aster", "Birch"))
