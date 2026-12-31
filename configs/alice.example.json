@@ -1,0 +1,5 @@
+{
+  "port": 8080,
+  "context_tokens": 2048,
+  "reply_tokens": 256
+}
