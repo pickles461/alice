@@ -5,6 +5,18 @@ A small Python client talks to a [llama.cpp](https://github.com/ggml-org/llama.c
 server on the same computer. This public edition uses the December conversation
 code and a new text-only prompt.
 
+## What came from Nova
+
+The starting point was the December 2026 chat work on Nova's v1.2b branch.
+Alice keeps the topic selection, conversation limits and reply checks in
+[`conversation.py`](src/alice/conversation.py), along with arithmetic and
+pronoun checks in [`reasoning.py`](src/alice/reasoning.py).
+
+The public client connects to a server you start yourself. It needs no old
+profile, private prompt or memory database. Each launch starts a new session.
+If you already run Nova, you can try Alice from a separate checkout without
+copying any of your personal data into it.
+
 ## What works today
 
 - Chat with a local model. Alice keeps up to 12 exchanges in memory and drops
